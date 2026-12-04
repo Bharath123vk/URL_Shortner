@@ -1,35 +1,19 @@
 package com.linkvault.dto;
 
-import java.time.LocalDateTime;
+import jakarta.validation.constraints.NotBlank;
+import org.hibernate.validator.constraints.URL;
 
 public class CreateUrlRequest {
-    
+
+    @NotBlank(message = "URL cannot be empty")
+    @URL(message = "Enter a valid URL")
     private String originalUrl;
-    private LocalDateTime expireAt;
 
-    public CreateUrlRequest(){
-
-    }
-
-    public CreateUrlRequest(String originalUrl, LocalDateTime expireAt){
-
-        this.originalUrl = originalUrl;
-        this.expireAt = expireAt;
-    }
-
-    public String getOriginalUrl(){
+    public String getOriginalUrl() {
         return originalUrl;
     }
 
-    public void setOriginalUrl(String originalUrl){
+    public void setOriginalUrl(String originalUrl) {
         this.originalUrl = originalUrl;
-    }
-
-    public LocalDateTime getExpireAt(){
-        return expireAt;
-    }
-
-    public void setExpiresAt(LocalDateTime expireAt){
-        this.expireAt = expireAt;
     }
 }
